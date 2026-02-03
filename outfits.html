@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vivify Event Planning - Outfits</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="snap.jpeg.png"/>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        nav {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 1rem;
+            background-color: rgba(255, 255, 255, 0.98);
+        }
+
+        .logo {
+            height: 50px;
+            margin-right: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-button {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 1rem;
+            position: relative;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-button::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .nav-button:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            top: 100%;
+            left: 0;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dropdown-content a {
+            color: var(--text-color);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-content a:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            transform: translateX(10px);
+        }
+
+        .image-grid {
+            margin-top: 80px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        .image-grid img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: all 0.5s ease;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .image-grid img:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 2rem;
+            background: linear-gradient(to right, rgba(255,107,107,0.1), rgba(78,205,196,0.1));
+            margin-top: 2rem;
+        }
+
+        .links a {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background-color: var(--primary-color);
+            transition: all 0.3s ease;
+            z-index: -1;
+            border-radius: 25px;
+        }
+
+        .links a:hover {
+            color: white;
+        }
+
+        .links a:hover::before {
+            width: 100%;
+        }
+
+        :root {
+            --primary-color: #c792ea;
+            --secondary-color: #89a6f8;
+            --text-color: #2d3436;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: linear-gradient(135deg, #f6e7fc 0%, #e4f0ff 50%, #fff0f9 100%);
+            min-height: 100vh;
+        }
+
+        .outfit-grid {
+            margin-top: 100px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        .outfit-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(199, 146, 234, 0.15);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .outfit-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .outfit-image {
+            width: 100%;
+            height: 250px;
+            object-fit:cover;
+        }
+
+        .outfit-details {
+            padding: 1.5rem;
+        }
+
+        .outfit-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .outfit-description {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        .outfit-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .outfit-price {
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .outfit-location {
+            font-size:large;
+            color: #666;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #25D366;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: scale(1.05);
+        }
+
+        .rental-section {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            padding: 4rem 2rem;
+            background: linear-gradient(to right, rgba(199, 146, 234, 0.1), rgba(137, 166, 248, 0.1));
+            margin-top: 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            margin: 2rem;
+        }
+
+        .rental-image {
+            width: 400px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .rental-content {
+            flex: 1;
+        }
+
+        .rental-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: linear-gradient(45deg, #2d3436, #636e72);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            position: relative;
+            z-index: 1;
+        }
+
+        footer::before {
+            content: ' ';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            opacity: 0.2;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .image-grid img:nth-child(odd) {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .image-grid img:nth-child(even) {
+            animation: float 5s ease-in-out infinite reverse;
+        }
+
+        @media (max-width: 768px) {
+            .nav-buttons {
+                display: none;
+            }
+            
+            .image-grid {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+            
+            .links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        .nav-buttons {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+    </style>
+</head>
+<body>
+    <nav>
+        <img src="logo.jpeg.png" alt="Logo" class="logo">
+        <div class="nav-buttons">
+            <a href="http://127.0.0.1:3000/index.html" class="nav-button">Home</a>
+            <a href="http://127.0.0.1:3000/aboutus.html" class="nav-button">About Us</a>
+            <a href="http://127.0.0.1:3000/services.html" class="nav-button">Services</a>
+            <a href="http://127.0.0.1:3000/venues.html" class="nav-button">Venues in Guntur</a>
+            <a href="http://127.0.0.1:3000/catring.html" class="nav-button">Catering</a>
+            <a href="http://127.0.0.1:3000/mua.html" class="nav-button">MUA</a>
+            <a href="http://127.0.0.1:3000/contactus.html" class="nav-button">Contact Us</a>
+        </div>
+    </nav>
+
+    <div class="outfit-grid">
+        <!-- Wedding Outfits -->
+        <div class="outfit-card">
+            <img src="https://images.shaadisaga.com/shaadisaga_production/photos/pictures/000/847/527/new_large/martilianabridal.jpg?1557407631" alt="Christian Wedding Outfit" class="outfit-image">
+            <div class="outfit-details">
+                <h3 class="outfit-title">Christian Wedding Collection</h3>
+                <p class="outfit-description">Elegant white gowns and formal suits for your special day</p>
+                <div class="outfit-meta">
+                    <span class="outfit-price">Starting from ₹15,000</span>
+                    <span class="outfit-location">Mumbai</span>
+                </div>
+                <a href="https://wa.me/1234567890" class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Enquire Now
+                </a>
+            </div>
+        </div>
+
+        <div class="outfit-card">
+            <img src="https://th.bing.com/th/id/OIP.pvUaLnWgd8yYGR_Zcf4DXgHaJQ?rs=1&pid=ImgDetMain" alt="Hindu Wedding Outfit" class="outfit-image">
+            <div class="outfit-details">
+                <h3 class="outfit-title">Hindu Wedding Collection</h3>
+                <p class="outfit-description">Traditional lehengas and sherwanis with intricate embroidery</p>
+                <div class="outfit-meta">
+                    <span class="outfit-price">Starting from ₹20,000</span>
+                    <span class="outfit-location">Delhi</span>
+                </div>
+                <a href="https://wa.me/1234567890" class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Enquire Now
+                </a>
+            </div>
+        </div>
+
+        <div class="outfit-card">
+            <img src="https://shaadiwish.com/blog/wp-content/uploads/2021/02/gold-bridal-outfit-with-red-dupatta.jpg" alt="Muslim Wedding Outfit" class="outfit-image">
+            <div class="outfit-details">
+                <h3 class="outfit-title">Muslim Wedding Collection</h3>
+                <p class="outfit-description">Stunning shararas and sherwanis with modern touches</p>
+                <div class="outfit-meta">
+                    <span class="outfit-price">Starting from ₹18,000</span>
+                    <span class="outfit-location">Hyderabad</span>
+                </div>
+                <a href="https://wa.me/1234567890" class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Enquire Now
+                </a>
+            </div>
+        </div>
+        <!--Engagement outfits-->
+        <div class="outfit-card">
+            <img src="https://th.bing.com/th/id/OIP.cIIFXAyVXk1wsAGQKwiXIgHaJR?w=208&h=260&c=7&r=0&o=5&dpr=1.3&pid=1.7" class="outfit-image">
+            <div class="outfit-details">
+                <h3 class="outfit-title">Eternal Engagement</h3>
+                <p class="outfit-description">Stylish, graceful outfits radiating love, tradition, and timeless elegance</p>
+                <div class="outfit-meta">
+                    <span class="outfit-price">Starting from ₹  9,000</span>
+                    <span class="outfit-location">Lakshmipuram</span>
+                </div>
+                <a href="https://wa.me/1234567890" class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Enquire Now
+                </a>
+            </div>
+        </div>
+
+        <!-- Reception & Celebration Outfits -->
+        <div class="outfit-card">
+            <img src="https://i.pinimg.com/originals/2a/24/25/2a2425e4fd762441c7966b4f77562fe4.png" class="outfit-image">
+            <div class="outfit-details">
+                <h3 class="outfit-title">Reception Elegance</h3>
+                <p class="outfit-description">Sophisticated gowns and suits for your reception</p>
+                <div class="outfit-meta">
+                    <span class="outfit-price">Starting from ₹12,000</span>
+                    <span class="outfit-location">Bangalore</span>
+                </div>
+                <a href="https://wa.me/1234567890" class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Enquire Now
+                </a>
+            </div>
+        </div>
+
+        <div class="outfit-card">
+            <img src="https://www.weddingsutra.com/images/wedding-images/Groom/grooms-mehndi-outfits-pic5.jpg" alt="Mehendi Outfit" class="outfit-image">
+            <div class="outfit-details">
+                <h3 class="outfit-title">Mehendi Magic</h3>
+                <p class="outfit-description">Vibrant and comfortable outfits for mehendi ceremony</p>
+                <div class="outfit-meta">
+                    <span class="outfit-price">Starting from ₹8,000</span>
+                    <span class="outfit-location">Jaipur</span>
+                </div>
+                <a href="https://wa.me/1234567890" class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Enquire Now
+                </a>
+            </div>
+        </div>
+
+        <div class="outfit-card">
+            <img src="https://img.weddingbazaar.com/shaadisaga_production/photos/pictures/006/746/606/new_medium/324251266_134758846115069_2523731534920121551_n.jpg?1684318035" alt="Sangeet Outfit" class="outfit-image">
+            <div class="outfit-details">
+                <h3 class="outfit-title">Sangeet Sparkle</h3>
+                <p class="outfit-description">Dance-ready outfits with glamorous details</p>
+                <div class="outfit-meta">
+                    <span class="outfit-price">Starting from ₹10,000</span>
+                    <span class="outfit-location">Chennai</span>
+                </div>
+                <a href="https://wa.me/1234567890" class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Enquire Now
+                </a>
+            </div>
+        </div>
+
+        <!-- Special Events -->
+        <div class="outfit-card">
+            <img src="https://th.bing.com/th/id/OIP.Ep4ENML81J_c85lOvHOj8AHaLF?w=2003&h=3000&rs=1&pid=ImgDetMain" alt="Baby Shower Outfit" class="outfit-image">
+            <div class="outfit-details">
+                <h3 class="outfit-title">Baby Shower Collection</h3>
+                <p class="outfit-description">Comfortable and stylish maternity celebration wear</p>
+                <div class="outfit-meta">
+                    <span class="outfit-price">Starting from ₹5,000</span>
+                    <span class="outfit-location">Pune</span>
+                </div>
+                <a href="https://wa.me/1234567890" class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Enquire Now
+                </a>
+            </div>
+        </div>
+
+        <!-- Themed Parties -->
+        <div class="outfit-card">
+            <img src="https://stylewithingrid.com/wp-content/uploads/posts/3/hollywood-theme-party-outfits/hollywood-theme-party-outfits-1-pin-img.jpg" alt="Bollywood Theme" class="outfit-image">
+            <div class="outfit-details">
+                <h3 class="outfit-title">Hollywood Theme</h3>
+                <p class="outfit-description">Recreate iconic Bollywood looks for your theme party</p>
+                <div class="outfit-meta">
+                    <span class="outfit-price">Starting from ₹4,000</span>
+                    <span class="outfit-location">Mumbai</span>
+                </div>
+                <a href="https://wa.me/1234567890" class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Enquire Now
+                </a>
+            </div>
+        </div>
+
+        <div class="outfit-card">
+            <img src="https://th.bing.com/th/id/OIP.uCN6_AqcRYFnWLuuzsL_uAHaJh?rs=1&pid=ImgDetMain" alt="Retro Theme" class="outfit-image">
+            <div class="outfit-details">
+                <h3 class="outfit-title">Retro Night</h3>
+                <p class="outfit-description">Vintage-inspired outfits for your retro themed party</p>
+                <div class="outfit-meta">
+                    <span class="outfit-price">Starting from ₹  3,000</span>
+                    <span class="outfit-location">Delhi</span>
+                </div>
+                <a href="https://wa.me/1234567890" class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Enquire Now
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="rental-section">
+        <img src="https://www.rentanattire.com/uploaded_files/banner/710436fe725f06cb474045cd6e3de064.png" alt="Rental Service" class="rental-image">
+        <div class="rental-content">
+            <h2 class="rental-title">Rent Your Dream Outfit</h2>
+            <h5>Rent An Attire - Different Is Beautiful</h5>
+            <p>Why buy when you can rent? Our premium outfit rental service offers you access to designer wear at a fraction of the cost. All outfits are professionally cleaned and maintained to ensure the highest quality. We offer flexible rental periods, size alterations, and styling advice to make your special day perfect.</p>
+            <a href="https://wa.me/1234567890" class="whatsapp-btn" style="margin-top: 1rem;">
+                <i class="fab fa-whatsapp"></i> Enquire About Rentals
+            </a>
+        </div>
+    </div>
+        
+
+    <footer>
+        <p>&copy; 2025 Vivify Events. All rights reserved.</p>
+</footer>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Image loading animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('.image-grid img');
+            images.forEach((img, index) => {
+                img.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>

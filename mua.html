@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makeup Services - Vivify Events</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="snap.jpeg.png"/>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #4ecdc4;
+            --accent-color: #ffe66d;
+            --text-color: #2d3436;
+            --background-color: #f9f9f9;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+        
+        nav {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            height: 50px;
+            margin-right: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-button {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 1rem;
+            position: relative;
+            text-decoration: none;
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+
+        .nav-button::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .nav-button:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .service-section {
+            margin-top: 100px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .service-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255,107,107,0.05), rgba(78,205,196,0.05));
+            z-index: -1;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .service-section h2 {
+            color: var(--text-color);
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .service-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50%;
+            height: 3px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .service-section:hover h2::after {
+            width: 100%;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .makeup-service {
+            background: white;
+            padding: 1rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .makeup-service:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .makeup-service img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .makeup-service h3 {
+            color: var(--text-color);
+            margin: 1rem 0;
+            font-size: 1.5rem;
+        }
+
+        .makeup-service p {
+            color: #666;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .feature h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .feature p {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .service-grid img:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .service-section p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #000000;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards 0.3s;
+        }
+
+        footer {
+            background: linear-gradient(45deg, #2d3436, #636e72);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            margin-top: 3rem;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            opacity: 0.1;
+        }
+
+        @media (max-width: 768px) {
+            .service-section {
+                padding: 2rem 1rem;
+            }
+            
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-section h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <img src="http://127.0.0.1:3000/logo.jpeg.png" alt="Logo" class="logo">
+        <a href="http://127.0.0.1:3000/index.html" class="nav-button">Home</a>
+        <a href="http://127.0.0.1:3000/aboutus.html" class="nav-button">About Us</a>
+        <a href="http://127.0.0.1:3000/services.html" class="nav-button">Services</a>
+        <a href="http://127.0.0.1:3000/outfits.html" class="nav-button">Outfits</a>
+        <a href="http://127.0.0.1:3000/venues.html" class="nav-button">Venues in Guntur</a>
+        <a href="http://127.0.0.1:3000/catring.html" class="nav-button">Catering</a>
+        <a href="http://127.0.0.1:3000/contactus.html" class="nav-button">Contact Us</a>
+        </div>
+    </nav>
+
+    <div class="service-section">
+        <h2>Professional Event Makeup Services</h2>
+        <p>Our expert makeup artists specialize in creating stunning looks for all types of events. We understand that each event is unique and requires a different approach to makeup.</p>
+        
+        <div class="service-grid">
+            <div class="makeup-service">
+                <img src="https://eventsmanagementkerala.com/wp-content/uploads/2025/01/bun-1-scaled.webp">
+                <h3>Bridal Makeup</h3>
+                <p>Perfect, long-lasting makeup for your special day. Includes trials and touch-ups.</p>
+            </div>
+            <div class="makeup-service">
+                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/disp/f084ff154149235.633ce0e2362c2.jpg" alt="Party Makeup" class="scroll-animation">
+                <h3>Party & Event Makeup</h3>
+                <p>Glamorous looks for parties, corporate events, and special occasions.</p>
+            </div>
+            <div class="makeup-service">
+                <img src="https://images.pexels.com/photos/2681751/pexels-photo-2681751.jpeg" alt="Group Event Makeup" class="scroll-animation">
+                <h3>Group Bookings</h3>
+                <p>Professional makeup services for wedding parties, fashion shows, and corporate teams.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="service-section">
+        <h2>Why Choose Our Makeup Services?</h2>
+        <div class="features-grid">
+            <div class="feature">
+                <h3>✨ Professional Artists</h3>
+                <p>Experienced and certified makeup artists with expertise in various makeup techniques.</p>
+            </div>
+            <div class="feature">
+                <h3>🎨 Quality Products</h3>
+                <p>We use high-end, long-lasting makeup products suitable for all skin types.</p>
+            </div>
+            <div class="feature">
+                <h3>📍 On-Location Service</h3>
+                <p>We come to your event venue for maximum convenience.</p>
+            </div>
+            <div class="feature">
+                <h3>👥 Group Packages</h3>
+                <p>Special rates available for group bookings and events.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2024 Vivify Events. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function elementInView(el, offset = 150) {
+            const elementTop = el.getBoundingClientRect().top;
+            return elementTop <= window.innerHeight - offset;
+        }
+
+        function displayScrollElement(element) {
+            element.classList.add('active');
+        }
+
+        function handleScrollAnimation() {
+            const elements = document.querySelectorAll('.scroll-animation');
+            elements.forEach((el) => {
+                if (elementInView(el, 150)) {
+                    displayScrollElement(el);
+                }
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            handleScrollAnimation();
+        });
+
+        // Initial check for elements in view
+        handleScrollAnimation();
+    </script>
+</body>
+</html>

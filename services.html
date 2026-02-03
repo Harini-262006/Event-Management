@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Vivify Events</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="snap.jpeg.png"/>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #4ecdc4;
+            --accent-color: #ffe66d;
+            --text-color: #2d3436;
+            --background-color: #f9f9f9;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+        
+        nav {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            height: 50px;
+            margin-right: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-button {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 1rem;
+            position: relative;
+            text-decoration: none;
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+
+        .nav-button::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .nav-button:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .service-section {
+            margin-top: 100px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .service-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255,107,107,0.05), rgba(78,205,196,0.05));
+            z-index: -1;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .service-section h2 {
+            color: var(--text-color);
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .service-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50%;
+            height: 3px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .service-section:hover h2::after {
+            width: 100%;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-grid img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .service-grid img:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .service-section p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #000000;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards 0.3s;
+        }
+
+        footer {
+            background: linear-gradient(45deg, #2d3436, #636e72);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            margin-top: 3rem;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            opacity: 0.1;
+        }
+
+        @media (max-width: 768px) {
+            .service-section {
+                padding: 2rem 1rem;
+            }
+            
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-section h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Scroll Animation */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-animate.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .special-section {
+            background-image: url('https://img.freepik.com/premium-photo/wedding-background_1003030-21702.jpg?w=2000');
+            background-size: cover; /* This makes the image cover the entire section */
+            background-repeat: no-repeat; /* This prevents the image from repeating */
+            background-position: center; /* This centers the image */
+            padding: 50px; /* Adds some padding to the section */
+        }
+        .elite-section
+        {
+            background-image: url('https://th.bing.com/th/id/OIP.yNUwZZBdKX2Ou1KvWYyteQHaEK?w=323&h=182&c=7&r=0&o=5&dpr=1.3&pid=1.7');
+            background-size: cover; /* This makes the image cover the entire section */
+            background-repeat: no-repeat; /* This prevents the image from repeating */
+            background-position: center; /* This centers the image */
+            padding: 50px; /* Adds some padding to the section */
+        }
+        .buss-section
+        {
+            background-image: url('https://lovinglifeco.com/wp-content/uploads/2023/07/corporate-event-1024x726.jpg');
+            background-size: cover; /* This makes the image cover the entire section */
+            background-repeat: no-repeat; /* This prevents the image from repeating */
+            background-position: center; /* This centers the image */
+            padding: 50px; /* Adds some padding to the section */
+        
+        }
+        .boot-section
+        {
+            background-image: url('https://th.bing.com/th/id/OIP.wuH18AhQN5xSRktEoxGm2QHaE8?rs=1&pid=ImgDetMain');
+            background-size: cover; /* This makes the image cover the entire section */
+            background-repeat: no-repeat; /* This prevents the image from repeating */
+            background-position: center; /* This centers the image */
+            padding: 50px; /* Adds some padding to the section */
+        
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <img src="logo.jpeg.png" alt="Logo" class="logo">
+        <div class="nav-buttons">
+            <a href="http://127.0.0.1:3000/index.html" class="nav-button">Home</a>
+            <a href="http://127.0.0.1:3000/aboutus.html" class="nav-button">About Us</a>
+            <a href="http://127.0.0.1:3000/outfits.html" class="nav-button">Outfits</a>
+            <a href="http://127.0.0.1:3000/venues.html" class="nav-button">Venues in Guntur</a>
+            <a href="http://127.0.0.1:3000/catring.html" class="nav-button">Catering</a>
+            <a href="http://127.0.0.1:3000/mua.html" class="nav-button">MUA</a>
+            <a href="http://127.0.0.1:3000/contact.html" class="nav-button">Contact Us</a>
+        </div>
+    </nav>
+    <div class="service-section scroll-animate" id="wedding">
+        <h2>Wedding Planning</h2>
+        <section class="special-section">
+            
+            <p>Make your special day unforgettable with our comprehensive wedding planning services.</p>
+            <div class="service-grid">
+                <img src="https://eventsmanagementkerala.com/wp-content/uploads/elementor/thumbs/Mayz-24-01-18_14-33-02-277-scaled-1-qvov0n6vng82o0ik6y1y53gqdtbh8x9itix3oxw52k.webp" alt="Wedding Service 1">
+                <img src="https://eventsmanagementkerala.com/wp-content/uploads/elementor/thumbs/Vlinton-Greeshma4-04-09_15-21-09-910-scaled-qukm85ef4nwyraqehiing3t7uw1fseliyuiegwuh7w.webp" alt="Wedding Service 2">
+                <img src="https://eventsmanagementkerala.com/wp-content/uploads/elementor/thumbs/guruvayur-new-r2z06bnemrbap3t609t53s1mv8wudxvjfx52ob1bmg.webp" alt="Wedding Service 3">
+                <img src="https://eventsmanagementkerala.com/wp-content/uploads/elementor/thumbs/stage-wedding-planner-scaled-qxarrlcgizbchotpd4qcv90yugqtxabu18dj733pgs.webp" alt="Wedding Service 3">
+            </div>
+        </section>
+    </div>
+
+    <div class="service-section scroll-animate" id="birthday">
+        <h2>Birthday Events</h2>
+        <section class="elite-section">
+
+            <p>Create memorable birthday celebrations for all ages.</p>
+            <div class="service-grid">
+                <img src="https://www.birthdaypartyideas.net/wp-content/uploads/2020/09/1st_birthday-party-for-baby-girls-16.jpg" alt="Birthday Event 1">
+                <img src="https://i.pinimg.com/originals/c8/10/2a/c8102a31a4da615d2cab287a702d227c.jpg" alt="Birthday Event 2">
+                <img src="https://i.pinimg.com/474x/87/db/ed/87dbede1663ee42ad237bd1206c99384.jpg" alt="Birthday Event 3">
+                <img src="https://www.birthdaypartyideas.net/wp-content/uploads/2021/12/268423503_2981952668782733_5931199638509966405_n.jpg" alt="Birthday Event 3">
+            </div>
+        </section>  
+    </div>
+
+    <div class="service-section scroll-animate" id="corporate">
+        <h2>Corporate Events</h2>
+        <section class="buss-section">
+        <p>Professional event planning for your business needs.</p>
+            <div class="service-grid">
+                <img src="https://partyslate.imgix.net/photos/221661/photo-e6d5744c-9727-4394-9593-19ed63113ab6.jpg?ixlib=js-2.3.2&w=1200&h=800&fit=crop" alt="Corporate Event 1">
+                <img src="https://th.bing.com/th/id/OIP.j9Bu7FgJdcQ9d08fJmczPwHaEK?w=1920&h=1080&rs=1&pid=ImgDetMain" alt="Corporate Event 2">
+                <img src="https://th.bing.com/th/id/OIP.S8lMKoK0_XLkvmT-Iuhe_AHaE7?w=293&h=195&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="Corporate Event 3">
+                <img src="https://th.bing.com/th/id/OIP.I-GONZBpSP7dTUvzzT2kxwAAAA?rs=1&pid=ImgDetMain" alt="Corporate Event 3">
+            
+            </div>
+        </section>
+    </div>
+
+    <div class="service-section scroll-animate" id="babyshower">
+        <h2>Baby Shower</h2>
+        <section class="boot-section">
+        <p>Celebrate new life with our specially designed baby shower events.</p>
+        <div class="service-grid">
+            <img src="https://cdn.diys.com/wp-content/uploads/2017/03/Rustic-and-burlap-baby-tablescape.jpg" alt="Baby Shower 1">
+            <img src="https://i.pinimg.com/originals/10/a5/53/10a553aac6019f6bc2729c6b93ba771c.jpg" alt="Baby Shower 2">
+            <img src="https://images.squarespace-cdn.com/content/v1/5ff79157890cd65a4be89582/29fa4261-3120-4674-81b1-b8ceee552bd2/baby+shower+decorations+at+andiamos+royal+oak.jpg" alt="Baby Shower 3">
+            <img src="https://webbabyshower.com/wp-content/uploads/2022/10/dusty-rose-boho-balloon-garland-kit.webp" alt="Baby Shower 4">
+        </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Vivify Events. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Scroll animation
+        const scrollElements = document.querySelectorAll('.scroll-animate');
+
+        const elementInView = (el, offset = 150) => {
+            const elementTop = el.getBoundingClientRect().top;
+            return (
+                elementTop <= 
+                (window.innerHeight || document.documentElement.clientHeight) - offset
+            );
+        };
+
+        const displayScrollElement = (element) => {
+            element.classList.add('active');
+        };
+
+        const handleScrollAnimation = () => {
+            scrollElements.forEach((el) => {
+                if (elementInView(el)) {
+                    displayScrollElement(el);
+                }
+            });
+        };
+
+        window.addEventListener('scroll', () => {
+            handleScrollAnimation();
+        });
+
+        // Trigger on initial load
+        handleScrollAnimation();
+    </script>
+</body>
+</html>

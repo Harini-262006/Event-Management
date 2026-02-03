@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vivify Events - Home</title>
+    <link rel="icon" type="image/png" href="snap.jpeg.png"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #4ecdc4;
+            --accent-color: #ffe66d;
+            --text-color: #000000;
+            --background-color: #982fe8b6;
+        }
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+        nav {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+        .logo {
+            height: 50px;
+            margin-right: 2rem;
+            transition: transform 0.3s ease;
+        }
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        .nav-buttons {
+            display: flex;
+            gap: 1.5rem;
+        }
+        .nav-button {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 1rem;
+            position: relative;
+            text-decoration: none;
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+
+        .nav-button::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .nav-button:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .hero-section {
+            margin-top: 80px;
+            padding: 4rem 2rem;
+            text-align: center;
+            background: linear-gradient(45deg, rgba(255,107,107,0.1), rgba(78,205,196,0.1));
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .hero-section h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 4rem 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease forwards 0.3s;
+        }
+
+        .feature-card {
+            background: rgb(255, 255, 255);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .feature-card img {
+            width: 100%;
+            height: 225px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            color: var(--text-color);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card a {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card a:hover {
+            background: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        footer {
+            background: linear-gradient(45deg, #2d3436, #636e72);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 2rem 1rem;
+            }
+            
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <img src="logo.jpeg.png" alt="Logo" class="logo">
+        <div class="nav-buttons">
+            <a href="http://127.0.0.1:3000/aboutus.html" class="nav-button">About Us</a>
+            <a href="http://127.0.0.1:3000/services.html" class="nav-button">Services</a>
+            <a href="http://127.0.0.1:3000/outfits.html" class="nav-button">Outfits</a>
+            <a href="http://127.0.0.1:3000/venues.html" class="nav-button">Venues in Guntur</a>
+            <a href="http://127.0.0.1:3000/catring.html" class="nav-button">Catering</a>
+            <a href="http://127.0.0.1:3000/mua.html" class="nav-button">MUA</a>
+            <a href="http://127.0.0.1:3000/contactus.html" class="nav-button">Contact Us</a>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <h1>Welcome to Vivify Events</h1>
+        <p>Creating Unforgettable Moments, One Event at a Time</p>
+    </section>
+
+    <div class="features-grid">
+        <div class="feature-card">
+            <img src="https://image.wedmegood.com/resized/1000X/uploads/member/4297662/1684827972_1W7A6431.jpg?crop=214,454,1619,911">
+            <h3>Our Services</h3>
+            <p>Discover our comprehensive range of event planning services.</p>
+            <a href="services.html">Learn More</a>
+        </div>
+        <div class="feature-card">
+            <img src="https://media.samyakk.com/pub/media/catalog/product/c/r/crimson-pink-sequins-embroidered-silk-bridal-lehenga-sj5261.jpg" alt="Outfits">
+            <h3>Outfits</h3>
+            <p>Explore our stunning collection of outfits for your special day.</p>
+            <a href="outfits.html">View Collection</a>
+        </div>
+        <div class="feature-card">
+            <img src="https://i.pinimg.com/originals/a4/c3/6d/a4c36d8798b4dc04d64aad1b8edf2743.jpg" alt="Venues">
+            <h3>Venues</h3>
+            <p>Find the perfect venue for your dream event.</p>
+            <a href="venues.html">Explore Venues</a>
+        </div>
+        <div class="feature-card">
+            <img src="https://eventsmanagementkerala.com/wp-content/uploads/2024/11/oasis-latest.webp" alt="Catering">
+            <h3>Catering</h3>
+            <p>Delight your guests with our exquisite catering options.</p>
+            <a href="catring.html">View Menu</a>
+        </div>
+        <div class="feature-card">
+            <img src="https://tse3.mm.bing.net/th?id=OIG2..iI46oCXc8JLXkz5GXJ_&pid=ImgGn" alt="About Us">
+            <h3>About Us</h3>
+            <p>Learn about our passion for creating perfect events.</p>
+            <a href="aboutus.html">Our Story</a>
+        </div>
+        <div class="feature-card">
+            <img src="https://tse3.mm.bing.net/th?id=OIG4.o.cydebrcSGJzTh2wZi6&pid=ImgGn" alt="Contact Us">
+            <h3>Contact Us</h3>
+            <p>Get in touch with us to start planning your event.</p>
+            <a href="contactus.html">Reach Out</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Vivify Events. All rights reserved.</p>
+    </footer>
+    <script>
+        // Add scroll animation for elements
+        function elementInView(el, offset = 150) {
+            const elementTop = el.getBoundingClientRect().top;
+            return elementTop <= (window.innerHeight || document.documentElement.clientHeight) - offset;
+        }
+        function displayScrollElement(element) {
+            element.style.opacity = "1";
+            element.style.transform = "translateY(0)";
+        }
+        function handleScrollAnimation() {
+            const elements = document.querySelectorAll('.feature-card');
+            elements.forEach((el) => {
+                if (elementInView(el)) {
+                    displayScrollElement(el);
+                }
+            });
+        }
+        window.addEventListener('scroll', () => {
+            handleScrollAnimation();
+        });
+        // Initial check for elements in view
+        handleScrollAnimation();
+    </script>
+</body>
+</html>
